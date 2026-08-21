@@ -14,14 +14,14 @@ module.exports = (() => {
             description: "Временно показывает всплывающие уведомления о том, кто зашёл или вышел из голосового канала."
         },
         defaultSettings: {
-            duration: 5000,        // сколько мс держать уведомление на экране
-            position: "top-right", // top-right | top-left | bottom-right | bottom-left
-            onlyMyChannel: true,   // показывать только для войса, в котором сижу я
-            onlyCurrentGuild: true,// (если onlyMyChannel выключен) показывать только для текущего открытого сервера
+            duration: 5000,  
+            position: "top-right", 
+            onlyMyChannel: true,   
+            onlyCurrentGuild: true,
             showJoin: true,
             showLeave: true,
-            logEnabled: true,      // вести журнал событий
-            logLimit: 200          // сколько последних записей хранить
+            logEnabled: true,      
+            logLimit: 200          
         }
     };
 
@@ -284,8 +284,8 @@ module.exports = (() => {
         constructor() {
             this.settings = Object.assign({}, config.defaultSettings, BdApi.Data.load(config.info.name, "settings"));
             this.log = BdApi.Data.load(config.info.name, "log") || [];
-            this.channelUsers = new Map(); // channelId -> Set(userId)
-            this.myChannelId = null;       // войс, в котором сейчас сижу я
+            this.channelUsers = new Map(); 
+            this.myChannelId = null;       
             this.container = null;
             this.logListEl = null;
             this.logCountEl = null;
@@ -300,9 +300,6 @@ module.exports = (() => {
             BdApi.Data.save(config.info.name, "log", this.log);
         }
 
-        // ---------------------------------------------------------------
-        // Поиск модулей Discord
-        // ---------------------------------------------------------------
         getModules() {
             const Webpack = BdApi.Webpack;
             this.VoiceStateStore = Webpack.getModule(m => m?.getVoiceStatesForChannel && m?.getAllVoiceStates);
@@ -320,12 +317,7 @@ module.exports = (() => {
             }
         }
 
-        // Dispatcher иногда лежит не на верхнем уровне экспортов модуля, а как одно
-        // из нескольких именованных полей (модуль экспортирует Dispatcher вместе с
-        // другими утилитами). Поэтому ищем в несколько заходов: сначала быстрый путь
-        // (верхний уровень), затем через searchExports (если BD его поддерживает),
-        // и в крайнем случае — ручной перебор всех загруженных модулей на один
-        // уровень вложенности.
+
         findDispatcher(Webpack) {
             const isDispatcher = (m) => !!m && typeof m.dispatch === "function" && typeof m.subscribe === "function";
 
@@ -354,8 +346,6 @@ module.exports = (() => {
                             try {
                                 if (isDispatcher(exp[key])) return exp[key];
                             } catch (_) {
-                                // некоторые свойства — «ленивые» геттеры, которые бросают
-                                // исключение до полной инициализации модуля; пропускаем их.
                             }
                         }
                     }
@@ -369,13 +359,7 @@ module.exports = (() => {
             return null;
         }
 
-        // ---------------------------------------------------------------
-        // Состояние войсов
-        // ---------------------------------------------------------------
         buildInitialState() {
-            // Заполняем текущее состояние голосовых каналов, чтобы при старте не выдать
-            // "все зашли" для тех, кто уже был в войсе. Заодно определяем, где сейчас
-            // сижу я сам(а).
             try {
                 const myId = this.UserStore?.getCurrentUser?.()?.id;
                 const all = this.VoiceStateStore.getAllVoiceStates(); // { guildId: { userId: state, ... } }
@@ -488,9 +472,6 @@ module.exports = (() => {
             }, this.settings.duration);
         }
 
-        // ---------------------------------------------------------------
-        // Обработка событий
-        // ---------------------------------------------------------------
         handleVoiceStateUpdates(event) {
             try {
                 const updates = event?.voiceStates;
@@ -499,8 +480,7 @@ module.exports = (() => {
                 const myId = this.UserStore?.getCurrentUser?.()?.id;
                 const currentGuildId = this.SelectedGuildStore?.getGuildId?.();
 
-                // Первый проход: обновляем, где сейчас сижу я сам(а), чтобы фильтрация
-                // "только мой войс" ниже уже использовала актуальное значение.
+
                 if (myId) {
                     for (const state of updates) {
                         if (state.userId === myId) {
@@ -513,8 +493,6 @@ module.exports = (() => {
                     const { userId, channelId, oldChannelId, guildId } = state;
                     if (!userId) continue;
 
-                    // Фильтрация: либо только войс, где сижу я, либо (запасной вариант)
-                    // только текущий открытый сервер.
                     if (this.settings.onlyMyChannel) {
                         if (!this.myChannelId) continue;
                         const touchesMyChannel = channelId === this.myChannelId || oldChannelId === this.myChannelId;
@@ -560,9 +538,6 @@ module.exports = (() => {
             }
         }
 
-        // ---------------------------------------------------------------
-        // Жизненный цикл плагина
-        // ---------------------------------------------------------------
         start() {
             this.getModules();
 
@@ -602,9 +577,6 @@ module.exports = (() => {
             this.myChannelId = null;
         }
 
-        // ---------------------------------------------------------------
-        // UI настроек
-        // ---------------------------------------------------------------
         makeSwitch(checked, onChange) {
             const label = document.createElement("label");
             label.className = "vjln-switch";
@@ -710,7 +682,6 @@ module.exports = (() => {
             const panel = document.createElement("div");
             panel.className = "vjln-settings";
 
-            // ---------- Секция: отслеживание ----------
             const trackingSection = document.createElement("div");
             trackingSection.className = "vjln-section";
 
@@ -745,7 +716,6 @@ module.exports = (() => {
             trackingSection.appendChild(guildRow);
             panel.appendChild(trackingSection);
 
-            // ---------- Секция: уведомления ----------
             const notifSection = document.createElement("div");
             notifSection.className = "vjln-section";
 
@@ -810,7 +780,6 @@ module.exports = (() => {
 
             panel.appendChild(notifSection);
 
-            // ---------- Секция: журнал ----------
             const logSection = document.createElement("div");
             logSection.className = "vjln-section";
 
