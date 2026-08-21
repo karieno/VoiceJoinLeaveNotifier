@@ -1,9 +1,8 @@
 /**
  * @name VoiceJoinLeaveNotifier
- * @author Claude/karieno
+ * @author karieno
  * @version 1.1.0
  * @description Временно показывает всплывающие уведомления о том, кто зашёл или вышел из голосового канала. Умеет следить именно за тем войсом, где сидите вы, и ведёт журнал событий в настройках.
- * @source https://docs.betterdiscord.app
  */
 
 module.exports = (() => {
