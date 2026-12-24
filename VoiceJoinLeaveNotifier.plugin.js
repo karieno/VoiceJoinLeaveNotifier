@@ -1,27 +1,27 @@
 /**
  * @name VoiceJoinLeaveNotifier
  * @author karieno
- * @version 1.1.0
- * @description Временно показывает всплывающие уведомления о том, кто зашёл или вышел из голосового канала. Умеет следить именно за тем войсом, где сидите вы, и ведёт журнал событий в настройках.
+ * @version 1.2.0
+ * @description Временно показывает всплывающие уведомления о том, кто зашёл или вышел из голосового канала.
+ * @source https://docs.betterdiscord.app
  */
 
 module.exports = (() => {
     const config = {
         info: {
             name: "VoiceJoinLeaveNotifier",
-            authors: [{ name: "ClaudeHelper" }],
-            version: "1.1.0",
+            version: "1.2.0",
             description: "Временно показывает всплывающие уведомления о том, кто зашёл или вышел из голосового канала."
         },
         defaultSettings: {
-            duration: 5000,  
-            position: "top-right", 
-            onlyMyChannel: true,   
+            duration: 5000,
+            position: "top-right",
+            onlyMyChannel: true,
             onlyCurrentGuild: true,
             showJoin: true,
             showLeave: true,
-            logEnabled: true,      
-            logLimit: 200          
+            logEnabled: true,
+            logLimit: 200
         }
     };
 
@@ -56,12 +56,8 @@ module.exports = (() => {
         animation: vjln-in .18s ease forwards, vjln-out .25s ease forwards var(--vjln-hold, 4.75s);
         max-width: 320px;
     }
-    @keyframes vjln-in {
-        to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes vjln-out {
-        to { opacity: 0; transform: translateY(-6px); }
-    }
+    @keyframes vjln-in { to { opacity: 1; transform: translateY(0); } }
+    @keyframes vjln-out { to { opacity: 0; transform: translateY(-6px); } }
 
     .vjln-icon-wrap {
         width: 32px;
@@ -103,7 +99,6 @@ module.exports = (() => {
         text-overflow: ellipsis;
     }
 
-    /* ---------- Settings panel ---------- */
     .vjln-settings {
         display: flex;
         flex-direction: column;
@@ -138,20 +133,10 @@ module.exports = (() => {
         flex-direction: column;
         gap: 2px;
     }
-    .vjln-row-label {
-        font-weight: 500;
-        color: var(--text-normal, #dcddde);
-    }
-    .vjln-row-desc {
-        font-size: 12px;
-        color: var(--text-muted, #96989d);
-    }
-    .vjln-row-disabled {
-        opacity: .45;
-        pointer-events: none;
-    }
+    .vjln-row-label { font-weight: 500; color: var(--text-normal, #dcddde); }
+    .vjln-row-desc { font-size: 12px; color: var(--text-muted, #96989d); }
+    .vjln-row-disabled { opacity: .45; pointer-events: none; }
 
-    /* Discord-style toggle switch */
     .vjln-switch {
         position: relative;
         display: inline-block;
@@ -160,11 +145,7 @@ module.exports = (() => {
         flex-shrink: 0;
         cursor: pointer;
     }
-    .vjln-switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-    }
+    .vjln-switch input { opacity: 0; width: 0; height: 0; }
     .vjln-switch-track {
         position: absolute;
         inset: 0;
@@ -183,12 +164,8 @@ module.exports = (() => {
         transition: transform .15s ease;
         box-shadow: 0 1px 2px rgba(0,0,0,.4);
     }
-    .vjln-switch input:checked + .vjln-switch-track {
-        background: #3ba55d;
-    }
-    .vjln-switch input:checked + .vjln-switch-track .vjln-switch-thumb {
-        transform: translateX(16px);
-    }
+    .vjln-switch input:checked + .vjln-switch-track { background: #3ba55d; }
+    .vjln-switch input:checked + .vjln-switch-track .vjln-switch-thumb { transform: translateX(16px); }
 
     .vjln-select, .vjln-number {
         background: var(--background-tertiary, #1e1f22);
@@ -199,9 +176,7 @@ module.exports = (() => {
         font-size: 13px;
         outline: none;
     }
-    .vjln-select:focus, .vjln-number:focus {
-        border-color: #5865f2;
-    }
+    .vjln-select:focus, .vjln-number:focus { border-color: #5865f2; }
     .vjln-number { width: 90px; }
 
     .vjln-btn {
@@ -224,10 +199,7 @@ module.exports = (() => {
         align-items: center;
         justify-content: space-between;
     }
-    .vjln-log-count {
-        font-size: 12px;
-        color: var(--text-muted, #96989d);
-    }
+    .vjln-log-count { font-size: 12px; color: var(--text-muted, #96989d); }
     .vjln-log-list {
         display: flex;
         flex-direction: column;
@@ -250,21 +222,10 @@ module.exports = (() => {
         border-radius: 6px;
         padding: 6px 10px;
     }
-    .vjln-log-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        flex-shrink: 0;
-    }
+    .vjln-log-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .vjln-log-dot.join { background: #3ba55d; }
     .vjln-log-dot.leave { background: #ed4245; }
-    .vjln-log-avatar {
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        flex-shrink: 0;
-        object-fit: cover;
-    }
+    .vjln-log-avatar { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
     .vjln-log-text {
         flex: 1;
         overflow: hidden;
@@ -273,40 +234,45 @@ module.exports = (() => {
         font-size: 13px;
     }
     .vjln-log-text b { font-weight: 600; }
-    .vjln-log-time {
-        font-size: 11px;
-        color: var(--text-muted, #96989d);
-        flex-shrink: 0;
-    }
+    .vjln-log-time { font-size: 11px; color: var(--text-muted, #96989d); flex-shrink: 0; }
     `;
 
     return class VoiceJoinLeaveNotifier {
         constructor() {
             this.settings = Object.assign({}, config.defaultSettings, BdApi.Data.load(config.info.name, "settings"));
             this.log = BdApi.Data.load(config.info.name, "log") || [];
-            this.channelUsers = new Map(); 
-            this.myChannelId = null;       
+            this.channelUsers = new Map();
+            this.myChannelId = null;
             this.container = null;
             this.logListEl = null;
             this.logCountEl = null;
             this.handleVoiceStateUpdates = this.handleVoiceStateUpdates.bind(this);
         }
 
-        saveSettings() {
-            BdApi.Data.save(config.info.name, "settings", this.settings);
-        }
-
-        saveLog() {
-            BdApi.Data.save(config.info.name, "log", this.log);
-        }
+        saveSettings() { BdApi.Data.save(config.info.name, "settings", this.settings); }
+        saveLog() { BdApi.Data.save(config.info.name, "log", this.log); }
 
         getModules() {
             const Webpack = BdApi.Webpack;
-            this.VoiceStateStore = Webpack.getModule(m => m?.getVoiceStatesForChannel && m?.getAllVoiceStates);
-            this.ChannelStore = Webpack.getModule(m => m?.getChannel && m?.hasChannel);
-            this.UserStore = Webpack.getModule(m => m?.getCurrentUser && m?.getUser);
-            this.GuildStore = Webpack.getModule(m => m?.getGuild && m?.getGuilds);
-            this.SelectedGuildStore = Webpack.getModule(m => m?.getGuildId && m?.getLastSelectedGuildId);
+            const getStore = (name, filter) => {
+                try {
+                    if (typeof Webpack.getStore === "function") {
+                        const s = Webpack.getStore(name);
+                        if (s) return s;
+                    }
+                } catch (e) {}
+                try {
+                    return Webpack.getModule(filter);
+                } catch (e) {
+                    return null;
+                }
+            };
+
+            this.VoiceStateStore = getStore("VoiceStateStore", m => m?.getVoiceStatesForChannel && m?.getAllVoiceStates);
+            this.ChannelStore = getStore("ChannelStore", m => m?.getChannel && m?.hasChannel);
+            this.UserStore = getStore("UserStore", m => m?.getCurrentUser && m?.getUser);
+            this.GuildStore = getStore("GuildStore", m => m?.getGuild && m?.getGuilds);
+            this.SelectedGuildStore = getStore("SelectedGuildStore", m => m?.getGuildId && m?.getLastSelectedGuildId);
 
             this.Dispatcher = this.findDispatcher(Webpack);
 
@@ -317,44 +283,35 @@ module.exports = (() => {
             }
         }
 
-
         findDispatcher(Webpack) {
             const isDispatcher = (m) => !!m && typeof m.dispatch === "function" && typeof m.subscribe === "function";
 
-            let mod = Webpack.getModule(isDispatcher);
-            if (isDispatcher(mod)) return mod;
-
-            try {
-                mod = Webpack.getModule(isDispatcher, { searchExports: true });
-                if (isDispatcher(mod)) return mod;
-            } catch (e) {
-                console.warn("[VoiceJoinLeaveNotifier] getModule с searchExports недоступен в этой версии BD", e);
+            // 1. Достаём _dispatcher из известных Flux-сторов — самый надёжный способ
+            for (const store of [this.UserStore, this.ChannelStore, this.VoiceStateStore, this.GuildStore]) {
+                if (!store) continue;
+                try {
+                    if (isDispatcher(store._dispatcher)) return store._dispatcher;
+                    const proto = Object.getPrototypeOf(store);
+                    if (proto && isDispatcher(proto._dispatcher)) return proto._dispatcher;
+                } catch (e) {}
             }
 
+            // 2. Через getByKeys
             try {
-                const raw = typeof Webpack.getAllModules === "function" ? Webpack.getAllModules() : null;
-                if (raw) {
-                    const entries = Array.isArray(raw) ? raw : Object.values(raw);
-                    for (const entry of entries) {
-                        const exp = entry?.exports !== undefined ? entry.exports : entry;
-                        if (!exp || typeof exp !== "object") continue;
-
-                        if (isDispatcher(exp)) return exp;
-                        if (isDispatcher(exp.default)) return exp.default;
-
-                        for (const key in exp) {
-                            try {
-                                if (isDispatcher(exp[key])) return exp[key];
-                            } catch (_) {
-                            }
-                        }
-                    }
-                } else {
-                    console.warn("[VoiceJoinLeaveNotifier] Webpack.getAllModules недоступен — ручной перебор пропущен.");
+                if (typeof Webpack.getByKeys === "function") {
+                    const mod = Webpack.getByKeys("dispatch", "subscribe");
+                    if (isDispatcher(mod)) return mod;
+                    if (mod && isDispatcher(mod.default)) return mod.default;
                 }
-            } catch (e) {
-                console.warn("[VoiceJoinLeaveNotifier] Ручной поиск Dispatcher завершился ошибкой", e);
-            }
+            } catch (e) {}
+
+            // 3. Старый способ
+            try {
+                let mod = Webpack.getModule(isDispatcher);
+                if (isDispatcher(mod)) return mod;
+                mod = Webpack.getModule(m => isDispatcher(m?.default));
+                if (mod && isDispatcher(mod.default)) return mod.default;
+            } catch (e) {}
 
             return null;
         }
@@ -362,22 +319,38 @@ module.exports = (() => {
         buildInitialState() {
             try {
                 const myId = this.UserStore?.getCurrentUser?.()?.id;
-                const all = this.VoiceStateStore.getAllVoiceStates(); // { guildId: { userId: state, ... } }
+                const all = this.VoiceStateStore?.getAllVoiceStates?.();
+                this.channelUsers.clear();
+                this.myChannelId = null;
+
                 if (all) {
-                    Object.values(all).forEach(guildStates => {
-                        Object.values(guildStates).forEach(state => {
-                            if (state?.channelId) {
-                                if (!this.channelUsers.has(state.channelId)) this.channelUsers.set(state.channelId, new Set());
-                                this.channelUsers.get(state.channelId).add(state.userId);
-                                if (myId && state.userId === myId) {
-                                    this.myChannelId = state.channelId;
-                                }
+                    const processState = (state) => {
+                        if (!state) return;
+                        const userId = state.userId ?? state.user_id;
+                        const channelId = state.channelId ?? state.channel_id;
+                        if (userId && channelId) {
+                            if (!this.channelUsers.has(channelId)) this.channelUsers.set(channelId, new Set());
+                            this.channelUsers.get(channelId).add(userId);
+                            if (myId && userId === myId) {
+                                this.myChannelId = channelId;
                             }
-                        });
-                    });
+                        }
+                    };
+
+                    for (const guildStates of Object.values(all)) {
+                        if (!guildStates || typeof guildStates !== "object") continue;
+                        for (const val of Object.values(guildStates)) {
+                            if (!val || typeof val !== "object") continue;
+                            if ("channelId" in val || "channel_id" in val) {
+                                processState(val);
+                            } else {
+                                for (const inner of Object.values(val)) processState(inner);
+                            }
+                        }
+                    }
                 }
             } catch (e) {
-                console.warn("[VoiceJoinLeaveNotifier] Не удалось прочитать начальное состояние войсов", e);
+                console.warn("[VoiceJoinLeaveNotifier] Ошибка buildInitialState:", e);
             }
         }
 
@@ -405,7 +378,6 @@ module.exports = (() => {
 
         addLogEntry({ user, channelName, type }) {
             if (!this.settings.logEnabled) return;
-
             const entry = {
                 time: Date.now(),
                 userId: user?.id,
@@ -414,11 +386,8 @@ module.exports = (() => {
                 channelName: channelName || "голосовой канал",
                 type
             };
-
             this.log.unshift(entry);
-            if (this.log.length > this.settings.logLimit) {
-                this.log.length = this.settings.logLimit;
-            }
+            if (this.log.length > this.settings.logLimit) this.log.length = this.settings.logLimit;
             this.saveLog();
             this.renderLogList();
         }
@@ -440,7 +409,6 @@ module.exports = (() => {
 
             const iconWrap = document.createElement("div");
             iconWrap.className = `vjln-icon-wrap ${type}`;
-
             const avatarImg = document.createElement("img");
             avatarImg.className = "vjln-avatar";
             avatarImg.src = this.avatarUrlFor(user);
@@ -448,11 +416,9 @@ module.exports = (() => {
 
             const text = document.createElement("div");
             text.className = "vjln-text";
-
             const username = document.createElement("div");
             username.className = "vjln-username";
             username.textContent = user?.username || "Неизвестный пользователь";
-
             const sub = document.createElement("div");
             sub.className = "vjln-sub";
             sub.textContent = type === "join"
@@ -461,7 +427,6 @@ module.exports = (() => {
 
             text.appendChild(username);
             text.appendChild(sub);
-
             toast.appendChild(iconWrap);
             toast.appendChild(text);
             container.appendChild(toast);
@@ -474,29 +439,59 @@ module.exports = (() => {
 
         handleVoiceStateUpdates(event) {
             try {
-                const updates = event?.voiceStates;
-                if (!Array.isArray(updates)) return;
+                const updates = event?.voiceStates ?? event?.voice_states;
+                if (!Array.isArray(updates) || updates.length === 0) return;
 
                 const myId = this.UserStore?.getCurrentUser?.()?.id;
-                const currentGuildId = this.SelectedGuildStore?.getGuildId?.();
+                const currentGuildId = this.SelectedGuildStore?.getGuildId?.()
+                    ?? this.SelectedGuildStore?.getLastSelectedGuildId?.()
+                    ?? this.ChannelStore?.getLastSelectedGuildId?.();
 
-
-                if (myId) {
-                    for (const state of updates) {
-                        if (state.userId === myId) {
-                            this.myChannelId = state.channelId || null;
+                // 1. Находим старые каналы по нашей карте и убираем оттуда юзеров
+                const previousChannels = new Map();
+                for (const state of updates) {
+                    const userId = state.userId ?? state.user_id;
+                    if (!userId) continue;
+                    for (const [chId, usersSet] of this.channelUsers.entries()) {
+                        if (usersSet.has(userId)) {
+                            previousChannels.set(userId, chId);
+                            usersSet.delete(userId);
+                            if (usersSet.size === 0) this.channelUsers.delete(chId);
+                            break;
                         }
                     }
                 }
 
+                // 2. Обновляем свой текущий канал
+                if (myId) {
+                    for (const state of updates) {
+                        const userId = state.userId ?? state.user_id;
+                        if (userId === myId) {
+                            const newCh = state.channelId ?? state.channel_id ?? null;
+                            this.myChannelId = newCh || null;
+                        }
+                    }
+                }
+
+                // 3. Обрабатываем каждое изменение
                 for (const state of updates) {
-                    const { userId, channelId, oldChannelId, guildId } = state;
+                    const userId = state.userId ?? state.user_id;
+                    const channelId = state.channelId ?? state.channel_id ?? null;
+                    const guildId = state.guildId ?? state.guild_id ?? null;
                     if (!userId) continue;
 
+                    const oldChannelId = previousChannels.get(userId)
+                        ?? state.oldChannelId
+                        ?? state.old_channel_id
+                        ?? null;
+
+                    // Фильтрация
                     if (this.settings.onlyMyChannel) {
-                        if (!this.myChannelId) continue;
-                        const touchesMyChannel = channelId === this.myChannelId || oldChannelId === this.myChannelId;
-                        if (!touchesMyChannel) continue;
+                        if (!this.myChannelId) {
+                            if (userId !== myId) continue;
+                        } else if (channelId !== this.myChannelId && oldChannelId !== this.myChannelId) {
+                            continue;
+                        }
                     } else if (this.settings.onlyCurrentGuild && currentGuildId && guildId && guildId !== currentGuildId) {
                         continue;
                     }
@@ -504,70 +499,57 @@ module.exports = (() => {
                     const user = this.UserStore?.getUser?.(userId);
                     if (!user) continue;
 
-                    // Пользователь покинул предыдущий канал
+                    // Выход из старого канала
                     if (oldChannelId && oldChannelId !== channelId) {
-                        const set = this.channelUsers.get(oldChannelId);
-                        if (set && set.has(userId)) {
-                            set.delete(userId);
-                            if (!this.settings.onlyMyChannel || oldChannelId === this.myChannelId) {
-                                const oldChannel = this.ChannelStore?.getChannel?.(oldChannelId);
-                                const channelName = oldChannel?.name || "голосовой канал";
-                                this.showToast({ user, channelName, type: "leave" });
-                                this.addLogEntry({ user, channelName, type: "leave" });
-                            }
-                        }
+                        const oldChannel = this.ChannelStore?.getChannel?.(oldChannelId);
+                        const oldName = oldChannel?.name || "голосовой канал";
+                        this.showToast({ user, channelName: oldName, type: "leave" });
+                        this.addLogEntry({ user, channelName: oldName, type: "leave" });
                     }
 
-                    // Пользователь зашёл в новый канал
+                    // Вход в новый канал
                     if (channelId) {
                         if (!this.channelUsers.has(channelId)) this.channelUsers.set(channelId, new Set());
                         const set = this.channelUsers.get(channelId);
                         if (!set.has(userId)) {
                             set.add(userId);
-                            if (!this.settings.onlyMyChannel || channelId === this.myChannelId) {
-                                const channel = this.ChannelStore?.getChannel?.(channelId);
-                                const channelName = channel?.name || "голосовой канал";
-                                this.showToast({ user, channelName, type: "join" });
-                                this.addLogEntry({ user, channelName, type: "join" });
-                            }
+                            const channel = this.ChannelStore?.getChannel?.(channelId);
+                            const name = channel?.name || "голосовой канал";
+                            this.showToast({ user, channelName: name, type: "join" });
+                            this.addLogEntry({ user, channelName: name, type: "join" });
                         }
                     }
                 }
             } catch (e) {
-                console.error("[VoiceJoinLeaveNotifier] Ошибка обработки VOICE_STATE_UPDATES", e);
+                console.error("[VoiceJoinLeaveNotifier] Ошибка обработки VOICE_STATE_UPDATES:", e);
             }
         }
 
         start() {
+            console.log("[VoiceJoinLeaveNotifier] start() вызван");
             this.getModules();
 
-            if (!this.VoiceStateStore || !this.Dispatcher || !this.ChannelStore || !this.UserStore) {
-                BdApi.UI.showToast("VoiceJoinLeaveNotifier: не удалось найти нужные модули Discord. Плагин может не работать.", { type: "error" });
-                console.error("[VoiceJoinLeaveNotifier] Отсутствуют модули", {
-                    VoiceStateStore: !!this.VoiceStateStore,
-                    Dispatcher: !!this.Dispatcher,
-                    ChannelStore: !!this.ChannelStore,
-                    UserStore: !!this.UserStore
-                });
-                window.__vjln_debug = {
-                    Webpack: BdApi.Webpack,
-                    hasGetAllModules: typeof BdApi.Webpack.getAllModules === "function",
-                    tryFind: () => this.findDispatcher(BdApi.Webpack)
-                };
-                console.log("[VoiceJoinLeaveNotifier] Для отладки в консоли доступен window.__vjln_debug.tryFind()");
-                return;
-            }
+            console.log("[VoiceJoinLeaveNotifier] Модули:", {
+                VoiceStateStore: !!this.VoiceStateStore,
+                Dispatcher: !!this.Dispatcher,
+                ChannelStore: !!this.ChannelStore,
+                UserStore: !!this.UserStore
+            });
 
-            if (!this.unsubscribeFn) {
-                console.warn("[VoiceJoinLeaveNotifier] Не найден метод unsubscribe/off у Dispatcher — плагин продолжит работать, но при выключении подписку на события снять не получится (не критично).");
+            if (!this.VoiceStateStore || !this.Dispatcher || !this.ChannelStore || !this.UserStore) {
+                BdApi.UI.showToast("VoiceJoinLeaveNotifier: не удалось найти нужные модули Discord.", { type: "error" });
+                console.error("[VoiceJoinLeaveNotifier] Отсутствуют модули");
+                return;
             }
 
             BdApi.DOM.addStyle(config.info.name, css);
             this.buildInitialState();
             this.Dispatcher.subscribe("VOICE_STATE_UPDATES", this.handleVoiceStateUpdates);
+            console.log("[VoiceJoinLeaveNotifier] Подписка на VOICE_STATE_UPDATES активна");
         }
 
         stop() {
+            console.log("[VoiceJoinLeaveNotifier] stop() вызван");
             if (this.Dispatcher && this.unsubscribeFn) {
                 this.unsubscribeFn("VOICE_STATE_UPDATES", this.handleVoiceStateUpdates);
             }
@@ -580,18 +562,15 @@ module.exports = (() => {
         makeSwitch(checked, onChange) {
             const label = document.createElement("label");
             label.className = "vjln-switch";
-
             const input = document.createElement("input");
             input.type = "checkbox";
             input.checked = checked;
             input.addEventListener("change", () => onChange(input.checked));
-
             const track = document.createElement("div");
             track.className = "vjln-switch-track";
             const thumb = document.createElement("div");
             thumb.className = "vjln-switch-thumb";
             track.appendChild(thumb);
-
             label.appendChild(input);
             label.appendChild(track);
             return label;
@@ -600,7 +579,6 @@ module.exports = (() => {
         makeRow(labelText, descText, controlEl) {
             const row = document.createElement("div");
             row.className = "vjln-row";
-
             const labels = document.createElement("div");
             labels.className = "vjln-row-labels";
             const label = document.createElement("div");
@@ -613,7 +591,6 @@ module.exports = (() => {
                 desc.textContent = descText;
                 labels.appendChild(desc);
             }
-
             row.appendChild(labels);
             row.appendChild(controlEl);
             return row;
@@ -630,13 +607,8 @@ module.exports = (() => {
 
         renderLogList() {
             if (!this.logListEl) return;
-
-            if (this.logCountEl) {
-                this.logCountEl.textContent = `${this.log.length} записей`;
-            }
-
+            if (this.logCountEl) this.logCountEl.textContent = `${this.log.length} записей`;
             this.logListEl.innerHTML = "";
-
             if (this.log.length === 0) {
                 const empty = document.createElement("div");
                 empty.className = "vjln-log-empty";
@@ -644,26 +616,20 @@ module.exports = (() => {
                 this.logListEl.appendChild(empty);
                 return;
             }
-
             for (const entry of this.log) {
                 const row = document.createElement("div");
                 row.className = "vjln-log-entry";
-
                 const dot = document.createElement("div");
                 dot.className = `vjln-log-dot ${entry.type}`;
-
                 const avatar = document.createElement("img");
                 avatar.className = "vjln-log-avatar";
                 avatar.src = entry.avatar;
-
                 const text = document.createElement("div");
                 text.className = "vjln-log-text";
                 text.innerHTML = `<b>${this.escapeHtml(entry.username)}</b> ${entry.type === "join" ? "зашёл в" : "вышел из"} «${this.escapeHtml(entry.channelName)}»`;
-
                 const time = document.createElement("div");
                 time.className = "vjln-log-time";
                 time.textContent = this.formatLogTime(entry.time);
-
                 row.appendChild(dot);
                 row.appendChild(avatar);
                 row.appendChild(text);
@@ -684,7 +650,6 @@ module.exports = (() => {
 
             const trackingSection = document.createElement("div");
             trackingSection.className = "vjln-section";
-
             const trackingTitle = document.createElement("div");
             trackingTitle.className = "vjln-section-title";
             trackingTitle.textContent = "Отслеживание";
@@ -709,33 +674,25 @@ module.exports = (() => {
                 "Показывать уведомления только о том канале, в котором сейчас сижу я",
                 myChannelSwitchEl
             );
-
             guildRow.classList.toggle("vjln-row-disabled", this.settings.onlyMyChannel);
-
             trackingSection.appendChild(myChannelRow);
             trackingSection.appendChild(guildRow);
             panel.appendChild(trackingSection);
 
             const notifSection = document.createElement("div");
             notifSection.className = "vjln-section";
-
             const notifTitle = document.createElement("div");
             notifTitle.className = "vjln-section-title";
             notifTitle.textContent = "Всплывающие уведомления";
             notifSection.appendChild(notifTitle);
 
-            notifSection.appendChild(this.makeRow(
-                "Показывать вход в войс",
-                null,
+            notifSection.appendChild(this.makeRow("Показывать вход в войс", null,
                 this.makeSwitch(this.settings.showJoin, (val) => {
                     this.settings.showJoin = val;
                     this.saveSettings();
                 })
             ));
-
-            notifSection.appendChild(this.makeRow(
-                "Показывать выход из войса",
-                null,
+            notifSection.appendChild(this.makeRow("Показывать выход из войса", null,
                 this.makeSwitch(this.settings.showLeave, (val) => {
                     this.settings.showLeave = val;
                     this.saveSettings();
@@ -744,18 +701,14 @@ module.exports = (() => {
 
             const positionSelect = document.createElement("select");
             positionSelect.className = "vjln-select";
-            [
-                ["top-right", "Сверху справа"],
-                ["top-left", "Сверху слева"],
-                ["bottom-right", "Снизу справа"],
-                ["bottom-left", "Снизу слева"]
-            ].forEach(([value, labelText]) => {
-                const opt = document.createElement("option");
-                opt.value = value;
-                opt.textContent = labelText;
-                if (value === this.settings.position) opt.selected = true;
-                positionSelect.appendChild(opt);
-            });
+            [["top-right", "Сверху справа"], ["top-left", "Сверху слева"], ["bottom-right", "Снизу справа"], ["bottom-left", "Снизу слева"]]
+                .forEach(([value, labelText]) => {
+                    const opt = document.createElement("option");
+                    opt.value = value;
+                    opt.textContent = labelText;
+                    if (value === this.settings.position) opt.selected = true;
+                    positionSelect.appendChild(opt);
+                });
             positionSelect.addEventListener("change", () => {
                 this.settings.position = positionSelect.value;
                 this.saveSettings();
@@ -777,19 +730,15 @@ module.exports = (() => {
                 }
             });
             notifSection.appendChild(this.makeRow("Длительность показа (мс)", null, durationInput));
-
             panel.appendChild(notifSection);
 
             const logSection = document.createElement("div");
             logSection.className = "vjln-section";
-
             const logTitle = document.createElement("div");
             logTitle.className = "vjln-section-title";
             logTitle.textContent = "Журнал событий";
             logSection.appendChild(logTitle);
-
-            logSection.appendChild(this.makeRow(
-                "Вести журнал",
+            logSection.appendChild(this.makeRow("Вести журнал",
                 "Сохранять историю входов/выходов, чтобы посмотреть её позже",
                 this.makeSwitch(this.settings.logEnabled, (val) => {
                     this.settings.logEnabled = val;
@@ -799,16 +748,13 @@ module.exports = (() => {
 
             const logHeader = document.createElement("div");
             logHeader.className = "vjln-log-header";
-
             this.logCountEl = document.createElement("div");
             this.logCountEl.className = "vjln-log-count";
             this.logCountEl.textContent = `${this.log.length} записей`;
-
             const clearBtn = document.createElement("button");
             clearBtn.className = "vjln-btn vjln-btn-danger";
             clearBtn.textContent = "Очистить журнал";
             clearBtn.addEventListener("click", () => this.clearLog());
-
             logHeader.appendChild(this.logCountEl);
             logHeader.appendChild(clearBtn);
             logSection.appendChild(logHeader);
@@ -817,7 +763,6 @@ module.exports = (() => {
             this.logListEl.className = "vjln-log-list";
             logSection.appendChild(this.logListEl);
             this.renderLogList();
-
             panel.appendChild(logSection);
 
             return panel;
